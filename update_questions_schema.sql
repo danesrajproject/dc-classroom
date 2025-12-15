@@ -1,0 +1,2 @@
+USE dcquiz;
+ALTER TABLE questions ADD COLUMN image_url VARCHAR(255) DEFAULT NULL;

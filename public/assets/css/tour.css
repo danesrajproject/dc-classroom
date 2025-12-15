@@ -1,0 +1,129 @@
+/* --- TOUR SYSTEM CSS --- */
+
+/* The Spotlight: A clear box with a huge dark shadow */
+#tour-spotlight {
+    position: absolute;
+    border-radius: 8px;
+    box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0.7);
+    /* The dark overlay */
+    pointer-events: none;
+    /* Let clicks pass through if needed */
+    z-index: 9998;
+
+    /* The Smooth Animation Magic */
+    transition: all 0.5s cubic-bezier(0.25, 1, 0.5, 1);
+
+    /* Start hidden */
+    opacity: 0;
+    top: 0;
+    left: 0;
+    width: 0;
+    height: 0;
+}
+
+/* The Popover Box */
+#tour-tooltip {
+    position: absolute;
+    width: 300px;
+    background: #fff;
+    padding: 20px;
+    border-radius: 12px;
+    z-index: 9999;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+
+    /* Smooth movement following the spotlight */
+    transition: all 0.5s cubic-bezier(0.25, 1, 0.5, 1), opacity 0.3s ease;
+
+    /* Start hidden */
+    opacity: 0;
+    pointer-events: none;
+    /* Interactive only when visible */
+}
+
+#tour-tooltip.active {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+/* Tooltip Content Styling */
+.tour-body {
+    color: #333;
+    font-size: 15px;
+    line-height: 1.5;
+    margin-bottom: 15px;
+}
+
+.tour-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* Buttons */
+.tour-close {
+    background: none;
+    border: none;
+    color: #999;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.tour-close:hover {
+    color: #333;
+}
+
+.tour-next {
+    background: #fbbf24;
+    /* Yellow color from video */
+    color: #000;
+    border: none;
+    padding: 8px 20px;
+    border-radius: 20px;
+    font-weight: bold;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    transition: transform 0.2s;
+}
+
+.tour-next:hover {
+    transform: scale(1.05);
+}
+
+/* Arrow on the Tooltip (Optional visual flare) */
+#tour-tooltip::after {
+    content: '';
+    position: absolute;
+    top: -8px;
+    left: 20px;
+    width: 0;
+    height: 0;
+    border-left: 8px solid transparent;
+    border-right: 8px solid transparent;
+    border-bottom: 8px solid #fff;
+}
+
+/* Film Reel Replay Button */
+#tour-replay-btn {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    background: white;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 24px;
+    z-index: 9000;
+    border: none;
+    transition: transform 0.3s;
+}
+
+#tour-replay-btn:hover {
+    transform: scale(1.1) rotate(20deg);
+}
